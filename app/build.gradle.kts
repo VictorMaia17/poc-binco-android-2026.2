@@ -11,7 +11,7 @@ android {
 
     defaultConfig {
         applicationId = "br.edu.ifce.ads.poc_bingo"
-        minSdk = 33
+        minSdk = 30
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"

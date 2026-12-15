@@ -1,24 +1,25 @@
 package br.edu.ifce.ads.poc_bingo
 
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Scaffold
-import androidx.compose.ui.Modifier
-import br.edu.ifce.ads.poc_bingo.ui.BingoScreen
+import br.edu.ifce.ads.poc_bingo.ui.BingoApp
 import br.edu.ifce.ads.poc_bingo.ui.theme.PocbingoTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // Cabeçalho e rodapé são azuis escuros: ícones das barras do sistema em branco.
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+        )
         setContent {
             PocbingoTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    BingoScreen()
-                }
+                BingoApp()
             }
         }
     }
